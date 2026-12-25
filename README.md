@@ -1,39 +1,27 @@
 # Barcha Global
 
-Website for **Barcha Global** — a remote-first digital agency for web, e-commerce, brand and growth.
-Parent company of [Territory Growth](https://territorygrowth.dev) (local business division).
-
-Built with Next.js (App Router) and Tailwind CSS. Editorial design alternating dark & light sections, with subtle motion. Deploys to Vercel.
+Next.js App Router and Tailwind CSS website for Barcha Global LLC and its local business division [Territory Growth](https://territorygrowth.dev).
 
 ## Run locally
 
-```bash
-npm install
+Use Node.js 22 or 24 and npm. From the project folder run
+
+```sh
+npm ci
 npm run dev
 ```
 
-Open http://localhost:3000
+Open [localhost:3000](http://localhost:3000). For a production check, stop the development server and run `npm run build` followed by `npm start`.
 
-## Editing content
+## Editing the site
 
-**All website text lives in [`lib/site-data.js`](lib/site-data.js).**
-Change services, projects, founders, FAQ, email, etc. there — pages update automatically.
+- [lib/site-data.js](lib/site-data.js) contains contact details, homepage copy, services, project descriptions, founders, FAQs, and legal text. Page introductions and metadata live with their routes in `app/`.
+- Each service slug generates a page at `/services/<slug>`. Use the `project` field to reference an existing portfolio image for that page.
+- For a new project, save a 1440 × 900 WebP in `public/work/` and add an entry to `projects`. The work page builds filters from `group`. The first four entries appear on the homepage. Keep client names and links out of the descriptions.
+- The contact form builds a prefilled email using `siteConfig.email`. Visitors send it in their own email app. The site has no form backend or database.
+- The homepage collage and paper textures are in `public/paper/`. Fonts are served from `app/fonts/`. All artwork is local.
+- Shared styles live in `app/globals.css`. The cover, portfolio, and interior sections use separate stylesheets in the same directory. Visitors who prefer reduced motion see a static service strip.
 
-| What | Where |
-| --- | --- |
-| Email, phone, domain | `siteConfig` in `lib/site-data.js` |
-| Add / edit a service | `services` array (a page is created at `/services/<slug>`) |
-| Add a project | Save a 1440×900 screenshot as `public/work/<name>.webp`, then add it to the `projects` array. Client names/domains are never shown. |
-| Brand colours | CSS variables at the top of `app/globals.css` |
-| Dark section | Add `theme-dark bg-paper` to any section — everything inside flips to dark |
-| Testimonials | `testimonials` array. Only `approved: true` quotes go live; drafts show locally with a "Draft" badge |
-| Social links | `socialLinks` array (shown in footer when filled) |
+## Checks before release
 
-## Pages
-
-`/` · `/services` · `/services/[slug]` · `/work` · `/about` · `/contact` · `/privacy` · `/terms`
-
-## Animations
-
-Add `data-reveal` to any element to fade it in on scroll (optional `style={{ "--d": "100ms" }}` delay).
-Respects the visitor's reduced-motion setting.
+Run a production build. Check the mobile menu, project filters and keyboard navigation, each service detail page, and the email, phone and WhatsApp links. Confirm the verification tag in `app/layout.js` and the generated sitemap still match the domain.

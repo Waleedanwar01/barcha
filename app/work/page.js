@@ -1,4 +1,5 @@
-import { CtaBanner, PageHero, ProjectCard, SectionHeading, StatsBand, VentureShowcase } from "../../components/ui";
+import Portfolio from "../../components/portfolio";
+import { CtaBanner, PageHero, SectionHeading, StatsBand, VentureShowcase } from "../../components/ui";
 import { highlights, projects, ventures } from "../../lib/site-data";
 import { buildMetadata } from "../../lib/seo";
 
@@ -10,33 +11,24 @@ export const metadata = buildMetadata({
 });
 
 export default function WorkPage() {
-  const [first, ...rest] = projects;
-
   return (
     <>
       <PageHero
-        eyebrow="Selected work"
-        lines={["Work that", "*speaks for itself.*"]}
-        text="Booking platforms, corporate websites, e-commerce stores and lead-generation funnels — designed, engineered and launched by our team."
+        eyebrow="Portfolio"
+        lines={["Our *work.*"]}
+        text="From booking a court in the UK to renting a car in Dubai, explore the websites, stores and platforms we’ve built."
       />
 
-      <section className="section">
+      <section className="pb-20">
         <div className="container">
-          <ProjectCard project={first} large />
-          <div className="mt-24 grid gap-x-8 gap-y-20 md:grid-cols-2">
-            {rest.map((p, i) => (
-              <div key={p.title} className={i % 2 === 1 ? "md:mt-32" : ""}>
-                <ProjectCard project={p} index={i} />
-              </div>
-            ))}
-          </div>
-          <p className="mt-24 text-center text-sm text-ink/40">
+          <Portfolio projects={projects} filterable />
+          <p className="muted mt-16 text-center text-sm">
             Client names are kept confidential. Detailed case studies are available on request.
           </p>
         </div>
       </section>
 
-      <section className="container pt-24 md:pt-32">
+      <section className="container">
         <StatsBand items={highlights} />
       </section>
 

@@ -12,7 +12,7 @@ export default function ContactForm() {
   const [form, setForm] = useState({ name: "", email: "", company: "", message: "" });
   const [types, setTypes] = useState([]);
   const [budget, setBudget] = useState("");
-  const [sent, setSent] = useState(false);
+  const [drafted, setDrafted] = useState(false);
 
   const update = (field) => (e) => setForm((prev) => ({ ...prev, [field]: e.target.value }));
   const toggleType = (t) => setTypes((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]));
@@ -30,12 +30,12 @@ export default function ContactForm() {
       form.message,
     ].join("\n");
     window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setDrafted(true);
   }
 
   return (
-    <form onSubmit={handleSubmit} className="card grid gap-8 p-6 md:p-10">
-      <fieldset>
+    <form onSubmit={handleSubmit} className="card grid min-w-0 grid-cols-1 gap-8 p-5 md:p-9">
+      <fieldset className="min-w-0">
         <legend className="mb-4 text-sm font-medium text-ink">I&apos;m interested in…</legend>
         <div className="flex flex-wrap gap-2">
           {projectTypes.map((t) => (
@@ -46,7 +46,7 @@ export default function ContactForm() {
         </div>
       </fieldset>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <Field label="Your name">
           <input required className="field" value={form.name} onChange={update("name")} placeholder="Jane Smith" autoComplete="name" />
         </Field>
@@ -58,7 +58,7 @@ export default function ContactForm() {
         <input className="field" value={form.company} onChange={update("company")} placeholder="Company name" autoComplete="organization" />
       </Field>
 
-      <fieldset>
+      <fieldset className="min-w-0">
         <legend className="mb-4 text-sm font-medium text-ink">Budget</legend>
         <div className="flex flex-wrap gap-2">
           {budgets.map((b) => (
@@ -81,14 +81,14 @@ export default function ContactForm() {
       </Field>
 
       <div className="flex flex-col gap-5 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
-        <p className="text-xs text-ink/45">
-          {sent ? "Your email app should open now. If not, write to " : "Prefer email? Write to "}
+        <p className="text-sm text-ink/70">
+          {drafted ? "Send the draft in your email app. You can also write directly to " : "Your email app will open a draft addressed to "}
           <a href={`mailto:${siteConfig.email}`} className="text-ink underline underline-offset-4">
             {siteConfig.email}
           </a>
         </p>
-        <button type="submit" className="btn-primary !px-8 !py-4">
-          Send enquiry
+        <button type="submit" className="btn-accent shrink-0 !px-7 !py-4">
+          Create email
           <Icon name="arrowUpRight" className="h-4 w-4" />
         </button>
       </div>
@@ -102,11 +102,7 @@ function Chip({ active, onClick, children }) {
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-full border px-4 py-2 text-sm transition duration-300 ${
-        active
-          ? "border-brand-500 bg-brand-500 text-white"
-          : "border-line bg-ink/[0.02] text-ink/65 hover:border-ink/30 hover:text-ink"
-      }`}
+      className="chip"
     >
       {children}
     </button>
@@ -115,7 +111,7 @@ function Chip({ active, onClick, children }) {
 
 function Field({ label, children }) {
   return (
-    <label className="grid gap-2.5">
+    <label className="grid min-w-0 grid-cols-1 gap-2.5">
       <span className="text-sm font-medium text-ink">{label}</span>
       {children}
     </label>

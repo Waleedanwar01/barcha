@@ -14,21 +14,22 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        lines={["Strategy, design,", "engineering & *growth.*"]}
-        text="Bring us in for a single service or end-to-end. Every engagement is led by the founders and scoped in writing before work starts."
+        icon="layers"
+        lines={["What we *do.*"]}
+        text="Choose one service or work with us from planning to launch. You’ll get a written scope and timeline before we start."
       />
 
-      <section className="section">
-        <div className="container grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="pb-24">
+        <div className="container grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {services.map((s, i) => (
-            <ServiceCard key={s.slug} service={s} index={i} />
+            <ServiceCard key={s.slug} service={s} index={i} heading="h2" />
           ))}
         </div>
       </section>
 
-      <section className="theme-dark section bg-paper">
+      <section className="section bg-paper-2">
         <div className="container">
-          <SectionHeading eyebrow="Process" title="How every project *runs.*" />
+          <SectionHeading eyebrow="Process" title="How we *work.*" />
           <ProcessGrid steps={processSteps} />
         </div>
       </section>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="20" viewBox="0 0 480 20" preserveAspectRatio="none">
+  <filter id="tear" x="-10%" width="120%" y="-25%" height="150%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".23" numOctaves="3" stitchTiles="stitch" result="rough"/>
+    <feDisplacementMap in="SourceGraphic" in2="rough" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <path filter="url(#tear)" d="M-6 10L8 11 14 9 24 10 37 7 45 11 50 10 56 12 82 11 88 8 100 9 108 5 121 8 130 7 135 9 145 6 157 8 170 8 180 12 187 9 193 11 206 10 215 13 239 9 256 11 277 4 285 5 289 8 313 11 335 9 352 12 374 10 385 6 394 10 400 8 408 9 420 7 450 12 463 8 472 11 486 10V25H-6Z"/>
+</svg>

@@ -1,0 +1,157 @@
+/* Front page */
+.cover {
+  display: grid;
+  grid-template-columns: 52% 48%;
+  align-items: center;
+  padding-block: clamp(38px, 3.9vw, 66px) clamp(62px, 6.1vw, 100px);
+}
+.cover-copy { position: relative; z-index: 1; }
+.kicker {
+  display: flex;
+  font-size: clamp(11px, .91vw, 14px);
+  gap: .8em;
+  letter-spacing: .125em;
+}
+.kicker svg { width: 1.8em; color: var(--blue); transform: rotate(10deg); }
+.cover h1 {
+  margin-top: .22em;
+  font-weight: 770;
+  font-size: clamp(62px, 7.38vw, 110px);
+  line-height: .95;
+  letter-spacing: -.035em;
+  word-spacing: .01em;
+  margin-left: -.036em;
+}
+.cover h1 > span { display: block; width: fit-content; }
+.cut-title {
+  position: relative;
+  isolation: isolate;
+  color: #fffef8;
+  margin-top: .08em;
+  padding: 0 .18em .105em;
+  margin-left: -.14em;
+  transform: rotate(-2.6deg);
+}
+.cut-title::before {
+  position: absolute;
+  content: "";
+  inset: -.037em -.1em -.05em;
+  z-index: -1;
+  mask: url("/paper/strip.svg") center/100% 100% no-repeat;
+  background: linear-gradient(110deg, #254afa80, #2245ed80), linear-gradient(110deg, #264cfa, #2144ef), url("/paper/grain.svg");
+  background-blend-mode: normal, soft-light;
+}
+.pen-marks {
+  position: absolute;
+  color: rgb(var(--fg));
+  width: .54em;
+  left: 103%;
+  top: .085em;
+}
+.cover-description {
+  margin-block: clamp(26px, 2.5vw, 40px) clamp(24px, 2.15vw, 34px);
+  max-width: min(88%, 27em);
+  font-size: clamp(16px, 1.32vw, 20px);
+  line-height: 1.55;
+  letter-spacing: -.02em;
+  color: #393934;
+}
+.cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(22px, 2.4vw, 42px);
+}
+.cover-actions a { font-size: clamp(16px, 1.2vw, 19px); }
+.cover-actions .btn-accent { padding: .94em 1.65em; }
+.cover-actions .btn-accent svg { width: 1.3em; height: 1.3em; }
+.hero-collage {
+  position: relative;
+  width: 97%;
+  margin-inline: auto 1.5%;
+  user-select: none;
+}
+.hero-bust {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(1px 6px 3px #2118071f);
+}
+.hero-collage svg { position: absolute; }
+.cut-star {
+  top: 5%;
+  right: -3%;
+  width: 18%;
+  transform: rotate(14deg);
+  color: var(--blue);
+  filter: drop-shadow(1px 4px 1px #13131120);
+}
+.sketch-sparks { width: 13%; top: 9%; left: -9%; transform: rotate(8deg); }
+.sketch-arrow { width: 33%; left: -16%; bottom: 9%; transform: rotate(-5deg); }
+.agency-stamp {
+  color: var(--yellow);
+  font-family: var(--font-display), sans-serif;
+  transform: rotate(15deg);
+  filter: drop-shadow(0 5px 3px #12100d35);
+  transition: transform .4s ease-out;
+}
+.agency-stamp:hover { transform: rotate(-12deg); }
+.hero-collage .agency-stamp { width: 27%; right: -2%; bottom: 5%; }
+
+/* A cut strip of black paper, carrying two identical runs for a seamless loop. */
+.ribbon-wrap { padding-block: calc(12px + 1.2vw); margin-block: calc(-12px - 1.2vw); }
+.ribbon {
+  transform: rotate(-1.25deg);
+  margin-inline: -1%;
+  background: #171714;
+  color: #fffdf6;
+  padding-block: clamp(16px, 1.65vw, 26px);
+}
+.ribbon-roll {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.ribbon:hover .ribbon-roll { animation-play-state: paused; }
+.ribbon span {
+  display: flex;
+  align-items: center;
+  font: 630 clamp(22px, 2.25vw, 38px)/1.13 var(--font-display), sans-serif;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+}
+.ribbon svg { color: var(--yellow); width: .92em; margin-inline: 1.22em; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (min-width: 761px) and (max-width: 1023px) {
+  .cover { grid-template-columns: 54% 46%; }
+  .cover-description { max-width: 90%; }
+  .cover-actions { gap: 20px; }
+  .cover-actions .btn-accent { padding: .85em 1.15em; }
+  .sketch-arrow { bottom: 3%; }
+}
+@media (max-width: 760px) {
+  .cover {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-block: clamp(28px, 6vw, 40px) 45px;
+  }
+  .cover h1 { font-size: min(15vw, 90px); margin-top: .29em; }
+  .kicker { font-size: clamp(10px, 2.7vw, 12px); }
+  .cover-description { max-width: 31rem; line-height: 1.5; }
+  .cover-actions { gap: clamp(17px, 5.8vw, 35px); }
+  .cover-actions a { font-size: clamp(14px, 3.9vw, 17px); gap: 7px; }
+  .cover-actions .btn-accent { padding: .86em 1.24em; }
+  .hero-collage { width: min(90%, 430px); margin: 36px auto 0; }
+  .sketch-sparks { left: -5%; }
+  .sketch-arrow { left: -9%; bottom: 8%; }
+  .ribbon svg { margin-inline: .85em; }
+}
+@media (max-width: 355px) {
+  .cover-actions { gap: 12px; }
+  .cover-actions .btn-accent { padding-inline: 12px; }
+}
+@media (min-width: 1130px) and (min-aspect-ratio: 31/20) {
+  .cover { padding-block: 2.4vw 4.4vw; }
+  .hero-collage { width: 93%; margin-right: 2.5%; }
+}

@@ -1,0 +1,80 @@
+.filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 44px;
+}
+.filters [role="status"] { margin-left: auto; }
+
+.project-print {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 8% 7%;
+  background: #ced9fc;
+  box-shadow: 0 2px 4px #26190b16;
+  cursor: zoom-in;
+}
+.project:nth-child(4n + 2) .project-print { background: #fcdb69; }
+.project:nth-child(4n + 3) .project-print { background: #f0cbb3; }
+.project:nth-child(4n + 4) .project-print { background: #c3d4c4; }
+.project-print img {
+  background: rgb(var(--card));
+  width: 100%;
+  border: clamp(5px, .65vw, 10px) solid #fffdf8;
+  transform: rotate(-2deg);
+  box-shadow: 0 4px 8px #0002, 0 15px 22px #16130c19;
+  transition: transform .35s ease-out;
+}
+.project:nth-child(even) .project-print img { transform: rotate(2deg); }
+.project-print::before {
+  content: "";
+  position: absolute;
+  top: 6%;
+  left: 34%;
+  z-index: 1;
+  width: 29%;
+  aspect-ratio: 4.6;
+  background: #efe2bdce url("/paper/grain.svg");
+  background-blend-mode: soft-light;
+  mask: url("/paper/strip.svg") center/100% 100%;
+  transform: rotate(4deg);
+}
+.project:nth-child(even) .project-print::before { transform: rotate(-6deg); }
+.project-print:is(:hover,:focus-visible) img { transform: rotate(0) scale(1.03); }
+.project-enlarge {
+  position: absolute;
+  bottom: 4%;
+  right: 3%;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgb(var(--fg));
+  color: rgb(var(--bg));
+  transition: background .2s;
+}
+.project-print:is(:hover,:focus-visible) .project-enlarge { background: var(--blue); }
+
+html:has(.project-dialog[open]) { overflow: hidden; }
+.project-dialog {
+  width: min(94%, 1000px, 88dvh);
+  max-height: 94dvh;
+  color: rgb(var(--fg));
+  background: rgb(var(--bg));
+  overscroll-behavior: contain;
+  margin: auto;
+}
+.project-dialog::backdrop { background: #0c0c0ae0; }
+@media (max-height: 530px) {
+  .project-dialog { width: 94%; }
+  .project-dialog img { max-height: none; }
+  .project-dialog > div > div:first-child { position: sticky; top: 0; background: rgb(var(--bg)); }
+}
+@media (max-width: 767px) {
+  .filters { gap: 8px; margin-bottom: 32px; }
+  .filters [role="status"] { width: 100%; margin-top: 8px; }
+  .project-enlarge { width: 38px; height: 38px; }
+}

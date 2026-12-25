@@ -1,8 +1,10 @@
 import localFont from "next/font/local";
 import "./globals.css";
+import "./cover.css";
+import "./portfolio.css";
+import "./sections.css";
 import SiteHeader from "../components/site-header";
 import SiteFooter from "../components/site-footer";
-import Effects from "../components/effects";
 import { siteConfig } from "../lib/site-data";
 import { SITE_URL, organizationJsonLd } from "../lib/seo";
 
@@ -48,7 +50,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#F7F6F2",
+  themeColor: "#F9F7F0",
 };
 
 export default function RootLayout({ children }) {
@@ -61,7 +63,6 @@ export default function RootLayout({ children }) {
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
-        <Effects />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
